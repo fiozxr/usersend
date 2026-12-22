@@ -217,3 +217,14 @@ with `adb install dist/UserSend-0.4.0.apk`, or copy it to the phone and open it
 - Receiving *from* the app via a shared link (open link → prompt to download into storage).
 - Transfer queue/history on the Send tab, per-file expiry, bandwidth limiting, and
   translating the UI (Language is stored; only English strings exist today).
+
+## Bugs & contributions
+
+Found a bug or have an idea? **Open an issue anytime:**
+[github.com/fiozxr/usersend/issues](https://github.com/fiozxr/usersend/issues/new)
+— please include what happened, the app version (Settings → About), your Android
+version and phone model, and whether both devices were on the same Wi-Fi.
+
+**Pull requests are welcome too** — see [CONTRIBUTING.md](CONTRIBUTING.md) for how to
+build, test and what to include. The signed APK for the latest stable release is on the
+[Releases](https://github.com/fiozxr/usersend/releases) page.
