@@ -1,0 +1,18 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+app/build/
+
+# Release signing material (keep private!)
+/keystore.properties
+/signing/
+/dist/
+
+# Kotlin compiler session data
+.kotlin/

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>UserSend</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&#9992;</span>
+      <span>UserSend</span>
+      <span class="tag">local-network sharing</span>
+    </div>
+    <div class="who">
+      <span id="device" class="device">…</span>
+      <span class="pill" id="net-status">&#9679; LAN only</span>
+      <button id="logout" class="ghost hidden" type="button">Disconnect</button>
+    </div>
+  </header>
+
+  <!-- Pairing screen: shown until this browser picks the highlighted number -->
+  <main id="pair-screen" class="pair-screen hidden">
+    <section id="pair-card" class="pair-card">
+      <div class="pair-top">
+        <span class="pair-badge"><span class="pulse-dot" aria-hidden="true"></span> Local network</span>
+        <span class="pair-lock" aria-hidden="true">&#128274;</span>
+      </div>
+      <div class="pair-plane" aria-hidden="true">&#9992;</div>
+      <h1 class="pair-title">Pair with <span id="pair-device">the sender</span></h1>
+      <p class="pair-sub">Tap the number <strong>highlighted on the sender's phone</strong>.</p>
+      <div id="pair-options" class="pair-options" role="group" aria-label="Pairing numbers"></div>
+      <div id="pair-attempts" class="pair-attempts" aria-label="Attempts left">
+        <span class="attempt-dot"></span><span class="attempt-dot"></span><span class="attempt-dot"></span>
+      </div>
+      <p id="pair-msg" class="pair-msg hidden" role="alert"></p>
+      <ol class="pair-steps">
+        <li><span>1</span> Read the highlighted number</li>
+        <li><span>2</span> Tap the same number here</li>
+        <li><span>3</span> Share files both ways</li>
+      </ol>
+      <p class="pair-note">The code changes after every attempt. After 3 wrong picks this browser is
+        blocked; unblock it in Settings on the sender's phone.</p>
+    </section>
+  </main>
+
+  <!-- Main app: only after pairing -->
+  <div id="app" class="app hidden">
+    <nav class="tabs">
+      <button class="tab active" data-tab="files" type="button">Files</button>
+      <button class="tab" data-tab="upload" type="button">Upload</button>
+      <button class="tab" data-tab="hosts" type="button">Hosts <span id="hosts-count" class="badge hidden">0</span></button>
+      <button class="tab" data-tab="activity" type="button">Activity</button>
+    </nav>
+
+    <main class="content">
+      <section id="files" class="panel active">
+        <div class="toolbar">
+          <strong>Shared files</strong>
+          <button id="refresh" class="ghost" type="button">&#8635; Refresh</button>
+        </div>
+        <p id="empty" class="empty hidden">The sender hasn't shared anything yet.</p>
+        <ul id="file-list" class="file-list"></ul>
+        <p id="files-error" class="error hidden"></p>
+      </section>
+
+      <section id="upload" class="panel">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload files">
+          <p class="dz-title"><strong>Drop files here</strong> or click to select</p>
+          <p class="dz-sub">They are saved on the sender's phone.</p>
+          <input type="file" id="file-input" multiple hidden>
+        </div>
+        <ul id="progress-list" class="progress-list"></ul>
+      </section>
+
+      <section id="hosts" class="panel">
+        <div class="toolbar">
+          <strong>UserSend hosts on this network</strong>
+          <button id="refresh-hosts" class="ghost" type="button">&#8635; Refresh</button>
+        </div>
+        <p class="you-card">Phones and computers running UserSend on the same Wi-Fi / hotspot.
+          This host is marked as "This device".</p>
+        <ul id="host-list" class="host-list"></ul>
+        <p id="hosts-error" class="error hidden"></p>
+      </section>
+
+      <section id="activity" class="panel">
+        <div class="toolbar">
+          <strong>Recent activity</strong>
+          <button id="refresh-activity" class="ghost" type="button">&#8635; Refresh</button>
+        </div>
+        <p id="activity-empty" class="empty hidden">No activity yet.</p>
+        <ul id="activity-list" class="activity-list"></ul>
+        <p id="activity-error" class="error hidden"></p>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modal-title">Preview</span>
+        <button id="modal-close" class="ghost" type="button">&#10005;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
